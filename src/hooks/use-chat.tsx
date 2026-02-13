@@ -11,6 +11,7 @@ interface ChatContextType {
   messages: Message[];
   joinChat: (username: string) => void;
   sendMessage: (text: string) => void;
+  leaveChat: () => void;
   error: string | null;
 }
 
@@ -70,6 +71,9 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
 
   const joinChat = (username: string) => {
     if (username.trim()) {
+      if (socket.disconnected) {
+        socket.connect();
+      }
       socket.emit('join', username.trim());
     }
   };
@@ -87,8 +91,18 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const leaveChat = () => {
+    if (socket) {
+      socket.disconnect();
+    }
+    setUser(null);
+    setUsers([]);
+    setMessages([]);
+    setError(null);
+  };
+
   return (
-    <ChatContext.Provider value={{ user, users, messages, joinChat, sendMessage, error }}>
+    <ChatContext.Provider value={{ user, users, messages, joinChat, sendMessage, leaveChat, error }}>
       {children}
     </ChatContext.Provider>
   );

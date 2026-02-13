@@ -1,9 +1,11 @@
 import type { User } from '@/lib/types';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Users } from 'lucide-react';
-import { SidebarHeader, SidebarContent, useSidebar } from '@/components/ui/sidebar';
+import { Users, LogOut } from 'lucide-react';
+import { SidebarHeader, SidebarContent, useSidebar, SidebarFooter } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
+import { Button } from '@/components/ui/button';
+import { useChat } from '@/hooks/use-chat';
 
 interface UserListProps {
   users: User[];
@@ -11,6 +13,7 @@ interface UserListProps {
 
 export default function UserList({ users }: UserListProps) {
   const { state } = useSidebar();
+  const { leaveChat } = useChat();
 
   return (
     <>
@@ -48,6 +51,23 @@ export default function UserList({ users }: UserListProps) {
             </TooltipProvider>
         </ScrollArea>
       </SidebarContent>
+      <SidebarFooter className="p-2 mt-auto border-t">
+        <TooltipProvider>
+            <Tooltip delayDuration={0}>
+                <TooltipTrigger asChild>
+                    <Button variant="ghost" onClick={leaveChat} className="w-full justify-start data-[state=collapsed]:justify-center" data-state={state}>
+                        <LogOut className="h-4 w-4" />
+                        {state === 'expanded' && <span className="ml-2">Leave Chat</span>}
+                    </Button>
+                </TooltipTrigger>
+                {state === 'collapsed' && (
+                    <TooltipContent side="right">
+                        <p>Leave Chat</p>
+                    </TooltipContent>
+                )}
+            </Tooltip>
+        </TooltipProvider>
+      </SidebarFooter>
     </>
   );
 }
