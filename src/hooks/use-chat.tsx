@@ -84,7 +84,6 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
         type: 'message' as const,
       };
       socket.emit('send_message', messageData);
-      setMessages((prevMessages) => [...prevMessages, messageData]);
     }
   };
 

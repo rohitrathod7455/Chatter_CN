@@ -61,7 +61,7 @@ app.prepare().then(() => {
         });
 
         socket.on('send_message', (message) => {
-            socket.broadcast.emit('new_message', message);
+            io.emit('new_message', message);
         });
 
         socket.on('disconnect', () => {
