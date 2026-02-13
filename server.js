@@ -17,7 +17,7 @@ app.prepare().then(() => {
 
     const io = new Server(httpServer, {
         cors: {
-            origin: `http://localhost:${port}`,
+            origin:"*" ,
             methods: ["GET", "POST"]
         }
     });
