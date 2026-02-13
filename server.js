@@ -4,7 +4,9 @@ const express = require('express');
 const { Server } = require('socket.io');
 
 const dev = process.env.NODE_ENV !== 'production';
-const port = process.env.PORT || 3000;
+const portArgIndex = process.argv.indexOf('--port');
+const portFromArg = portArgIndex > -1 ? parseInt(process.argv[portArgIndex + 1], 10) : null;
+const port = portFromArg || process.env.PORT || 3000;
 
 const app = next({ dev });
 const handle = app.getRequestHandler();
